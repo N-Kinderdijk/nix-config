@@ -18,22 +18,23 @@ let
       exit 1
     fi
 
-    meta_ip="$(jq -r '.servers.meta[0].ip' <<< "$region")"
-    meta_hostname="$(jq -r '.servers.meta[0].cn' <<< "$region")"
     wg_ip="$(jq -r '.servers.wg[0].ip' <<< "$region")"
     wg_hostname="$(jq -r '.servers.wg[0].cn' <<< "$region")"
 
     echo "Selected PIA region: ${cfg.region} ($wg_hostname)"
 
     echo "Generating authentication token..."
-    token_response="$(curl \
-      --fail --silent --show-error --max-time 10 \
-      -u "$PIA_USER:$PIA_PASS" \
-      --connect-to "$meta_hostname::$meta_ip" \
-      --cacert "${cfg.certificateFile}" \
-      "https://$meta_hostname/authv3/generateToken")"
 
-    token="$(jq -er 'select(.status == "OK") | .token' <<< "$token_response")"
+    token_response="$(curl \
+      --fail --silent --show-error \
+      --location \
+      --connect-timeout 5 \
+      --max-time 30 \
+      --form-string "username=$PIA_USER" \
+      --form-string "password=$PIA_PASS" \
+      "https://www.privateinternetaccess.com/api/client/v2/token")"
+
+    token="$(jq -er '.token | strings | select(length > 0)' <<< "$token_response")"
 
     echo "Generating WireGuard credentials..."
     private_key="$(wg genkey)"
