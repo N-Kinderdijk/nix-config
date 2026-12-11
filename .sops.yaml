@@ -1,0 +1,10 @@
+keys:
+  - &laptop age1u2qy03khhxmpvp8mkdacfccjqc37y8jnvfx777wphvv7qnqtfp4stsanck
+  - &nixserver age1xc7uwawywqwlmq5qc8lqfkpmaephexpxvfj5ere3hnnlsrjy2d9q8dd7uc
+
+creation_rules:
+  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+          - *laptop
+          - *nixserver
