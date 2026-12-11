@@ -89,10 +89,14 @@ in
       description = "PIA region ID.";
     };
 
-    certificateFile = lib.mkOption {
-      type = lib.types.path;
-      description = "Path to PIA's ca.rsa.4096.crt certificate.";
+  certificateFile = lib.mkOption {
+    type = lib.types.path;
+    default = pkgs.fetchurl {
+      url = "https://raw.githubusercontent.com/pia-foss/manual-connections/master/ca.rsa.4096.crt";
+      hash = "sha256-Mumx0UM+qXYU8qFMbjWOP1fAVwzJ9rLugSaZumlsZqs=";
     };
+    description = "Path to PIA's ca.rsa.4096.crt certificate.";
+  };
 
     environmentFile = lib.mkOption {
       type = lib.types.str;
