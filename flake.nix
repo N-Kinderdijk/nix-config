@@ -16,7 +16,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, disko, ... }: {
+  outputs = { self, nixpkgs, disko, sops-nix, ... }: {
     nixosConfigurations.nixserver = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
