@@ -37,7 +37,6 @@
   services.pia-vpn = {
     enable = true;
     region = "nl_amsterdam";
-    certificateFile = ./modules/vpn/providers/ca.rsa.4096.crt;
     environmentFile = config.sops.templates."pia-credentials.env".path;
   };
 
